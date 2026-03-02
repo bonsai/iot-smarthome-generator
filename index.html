@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT スマートハウス 企画ジェネレーター</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --accent: #4f8ef7;
+      --accent2: #7c3aed;
+      --accent3: #10b981;
+      --accent4: #f59e0b;
+      --danger: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #2d3348;
+      --card-hover: #2a2f45;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0f1117 0%, #1a1d27 50%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header .logo {
+      font-size: 2rem;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* ===== PANEL ===== */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 20px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-label:first-of-type { margin-top: 0; }
+
+    /* ===== CHIP GRID ===== */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--card-hover);
+    }
+    .chip.selected {
+      border-color: var(--accent);
+      background: rgba(79, 142, 247, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .chip.selected.green {
+      border-color: var(--accent3);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent3);
+    }
+    .chip.selected.purple {
+      border-color: var(--accent2);
+      background: rgba(124, 58, 237, 0.15);
+      color: var(--accent2);
+    }
+    .chip.selected.amber {
+      border-color: var(--accent4);
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent4);
+    }
+    .chip.selected.red {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    /* ===== GENERATE BUTTON ===== */
+    .generate-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.03em;
+    }
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(79, 142, 247, 0.35);
+    }
+    .generate-btn:active { transform: translateY(0); }
+    .generate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .clear-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 24px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .clear-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ===== SELECTION COUNTER ===== */
+    .counter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .counter-bar span { display: flex; align-items: center; gap: 4px; }
+    .counter-bar strong { color: var(--accent); }
+
+    /* ===== RIGHT PANEL ===== */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      text-align: center;
+      color: var(--text-muted);
+      gap: 16px;
+    }
+    .empty-state .big-icon { font-size: 4rem; }
+    .empty-state h2 { font-size: 1.2rem; color: var(--text); }
+    .empty-state p { font-size: 0.85rem; max-width: 320px; line-height: 1.6; }
+
+    /* ===== PROJECT CARD ===== */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .project-card:hover {
+      border-color: rgba(79, 142, 247, 0.4);
+      box-shadow: 0 4px 24px rgba(79, 142, 247, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .rank {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-weight: 700;
+    }
+    .match-score {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .score-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .score-bar-wrap {
+      width: 80px;
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .score-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent3), var(--accent));
+      transition: width 0.6s ease;
+    }
+    .score-pct {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent3);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .meta-block {
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .meta-block-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .meta-block-value {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .meta-block-value.cost { color: var(--accent4); }
+    .meta-block-value.difficulty-easy { color: var(--accent3); }
+    .meta-block-value.difficulty-mid { color: var(--accent4); }
+    .meta-block-value.difficulty-hard { color: var(--danger); }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag-chip {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+      font-weight: 500;
+    }
+    .tag-chip.sensor { border-color: rgba(79,142,247,0.5); color: var(--accent); background: rgba(79,142,247,0.08); }
+    .tag-chip.actuator { border-color: rgba(16,185,129,0.5); color: var(--accent3); background: rgba(16,185,129,0.08); }
+    .tag-chip.esp { border-color: rgba(124,58,237,0.5); color: var(--accent2); background: rgba(124,58,237,0.08); }
+
+    .esp-roles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .esp-role-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .esp-role-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+    .dot-gw { background: var(--accent); }
+    .dot-sensor { background: var(--accent3); }
+    .dot-actor { background: var(--accent4); }
+    .dot-voice { background: var(--accent2); }
+
+    /* ===== CUSTOM IDEA CARD ===== */
+    .custom-card {
+      background: var(--surface);
+      border: 1px dashed rgba(124, 58, 237, 0.5);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .custom-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent4));
+    }
+    .custom-card { position: relative; overflow: hidden; }
+
+    /* ===== JSON VIEWER ===== */
+    .json-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 8px 0;
+      border: none;
+      background: none;
+      transition: color 0.2s;
+    }
+    .json-toggle:hover { color: var(--accent); }
+    .json-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #7dd3fc;
+      overflow-x: auto;
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+      line-height: 1.6;
+    }
+    .json-box.visible { display: block; }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== LOADING ===== */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .loading-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      animation: pulse 1.4s infinite;
+    }
+    .loading-line {
+      height: 12px;
+      background: var(--surface2);
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .loading-line.short { width: 40%; }
+    .loading-line.medium { width: 70%; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🏠</div>
+  <div>
+    <h1>IoT スマートハウス 企画ジェネレーター</h1>
+    <p>ESP32 × 4枚 ／ 家の状況・困りごと・センサーを組み合わせて企画案を自動生成</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== LEFT: SELECTOR PANEL ===== -->
+  <aside class="panel">
+    <div class="panel-title">🎛️ 条件を選択</div>
+
+    <div class="section-label">🏠 部屋・場所</div>
+    <div class="chip-grid" id="chips-rooms"></div>
+
+    <div class="section-label">😰 困りごと・課題</div>
+    <div class="chip-grid" id="chips-problems"></div>
+
+    <div class="section-label">📡 センサー</div>
+    <div class="chip-grid" id="chips-sensors"></div>
+
+    <div class="section-label">🐾 ペット</div>
+    <div class="chip-grid" id="chips-pets"></div>
+
+    <div class="section-label">🌡️ 温度の悩み</div>
+    <div class="chip-grid" id="chips-temperature"></div>
+
+    <div class="section-label">🌬️ 風・空気の悩み</div>
+    <div class="chip-grid" id="chips-wind"></div>
+
+    <div class="section-label">⚙️ アクチュエーター</div>
+    <div class="chip-grid" id="chips-actuators"></div>
+
+    <div class="section-label">☁️ クラウド・サービス連携</div>
+    <div class="chip-grid" id="chips-cloud"></div>
+
+    <!-- Counter -->
+    <div class="counter-bar" id="counter-bar">
+      <span>選択中: <strong id="total-count">0</strong> 項目</span>
+    </div>
+
+    <button class="generate-btn" id="generate-btn" onclick="generate()">
+      ✨ 企画案を生成する
+    </button>
+    <button class="clear-btn" onclick="clearAll()">🗑️ すべてクリア</button>
+  </aside>
+
+  <!-- ===== RIGHT: RESULTS PANEL ===== -->
+  <main class="results-panel" id="results-panel">
+    <div class="empty-state" id="empty-state">
+      <div class="big-icon">🔮</div>
+      <h2>条件を選んで企画案を生成しよう</h2>
+      <p>左のパネルから部屋・困りごと・センサー・ペットなどを選択し、「企画案を生成する」ボタンを押してください。ESP32 × 4枚を活用した最適なスマートハウス企画案が自動生成されます。</p>
+    </div>
+  </main>
+
+</div>
+
+<script>
+// ===== DATA =====
+const DATA = {
+  "rooms": [
+    {
+      "id": "living",
+      "label": "リビング",
+      "icon": "🛋️"
+    },
+    {
+      "id": "bedroom",
+      "label": "寝室",
+      "icon": "🛏️"
+    },
+    {
+      "id": "kitchen",
+      "label": "キッチン",
+      "icon": "🍳"
+    },
+    {
+      "id": "bathroom",
+      "label": "浴室・トイレ",
+      "icon": "🚿"
+    },
+    {
+      "id": "entrance",
+      "label": "玄関",
+      "icon": "🚪"
+    },
+    {
+      "id": "garden",
+      "label": "庭・ベランダ",
+      "icon": "🌿"
+    },
+    {
+      "id": "garage",
+      "label": "ガレージ",
+      "icon": "🚗"
+    },
+    {
+      "id": "study",
+      "label": "書斎・ワークスペース",
+      "icon": "💻"
+    }
+  ],
+  "problems": [
+    {
+      "id": "forgot_lock",
+      "label": "鍵の閉め忘れ",
+      "icon": "🔑"
+    },
+    {
+      "id": "energy_waste",
+      "label": "電気・ガスの無駄遣い",
+      "icon": "💡"
+    },
+    {
+      "id": "security",
+      "label": "防犯・不審者対策",
+      "icon": "🔒"
+    },
+    {
+      "id": "fire_gas",
+      "label": "火事・ガス漏れが心配",
+      "icon": "🔥"
+    },
+    {
+      "id": "flood",
+      "label": "水漏れ・浸水",
+      "icon": "💧"
+    },
+    {
+      "id": "sleep_quality",
+      "label": "睡眠の質が悪い",
+      "icon": "😴"
+    },
+    {
+      "id": "hay_fever",
+      "label": "花粉・アレルギー対策",
+      "icon": "🌸"
+    },
+    {
+      "id": "humidity",
+      "label": "湿度管理が面倒",
+      "icon": "💦"
+    },
+    {
+      "id": "noise",
+      "label": "騒音・振動が気になる",
+      "icon": "🔊"
+    },
+    {
+      "id": "remote_care",
+      "label": "高齢者・子供の見守り",
+      "icon": "👴"
+    },
+    {
+      "id": "plant_care",
+      "label": "植物の水やり忘れ",
+      "icon": "🪴"
+    },
+    {
+      "id": "delivery",
+      "label": "宅配便の受け取り",
+      "icon": "📦"
+    }
+  ],
+  "sensors": [
+    {
+      "id": "temp_humidity",
+      "label": "温湿度センサー",
+      "icon": "🌡️",
+      "protocol": "I2C (DHT22 / SHT31)"
+    },
+    {
+      "id": "co2",
+      "label": "CO2センサー",
+      "icon": "🌬️",
+      "protocol": "I2C (SCD4x)"
+    },
+    {
+      "id": "pir",
+      "label": "人感センサー (PIR)",
+      "icon": "🚶",
+      "protocol": "GPIO"
+    },
+    {
+      "id": "door_window",
+      "label": "ドア・窓開閉センサー",
+      "icon": "🚪",
+      "protocol": "GPIO (Reed Switch)"
+    },
+    {
+      "id": "light",
+      "label": "照度センサー",
+      "icon": "☀️",
+      "protocol": "I2C (BH1750)"
+    },
+    {
+      "id": "smoke",
+      "label": "煙・ガスセンサー",
+      "icon": "💨",
+      "protocol": "ADC (MQ-2 / MQ-135)"
+    },
+    {
+      "id": "water_leak",
+      "label": "水漏れセンサー",
+      "icon": "💧",
+      "protocol": "GPIO"
+    },
+    {
+      "id": "soil_moisture",
+      "label": "土壌水分センサー",
+      "icon": "🌱",
+      "protocol": "ADC"
+    },
+    {
+      "id": "sound",
+      "label": "音・振動センサー",
+      "icon": "🎙️",
+      "protocol": "ADC / I2S"
+    },
+    {
+      "id": "camera",
+      "label": "カメラ (ESP32-CAM)",
+      "icon": "📷",
+      "protocol": "UART / SPI"
+    },
+    {
+      "id": "weight",
+      "label": "重量センサー",
+      "icon": "⚖️",
+      "protocol": "GPIO (HX711)"
+    },
+    {
+      "id": "rain",
+      "label": "雨滴センサー",
+      "icon": "🌧️",
+      "protocol": "ADC"
+    },
+    {
+      "id": "uv",
+      "label": "UVセンサー",
+      "icon": "🌞",
+      "protocol": "I2C (VEML6070)"
+    },
+    {
+      "id": "air_quality",
+      "label": "空気質センサー (PM2.5)",
+      "icon": "🫁",
+      "protocol": "UART (PMS5003)"
+    }
+  ],
+  "pets": [
+    {
+      "id": "dog",
+      "label": "犬",
+      "icon": "🐕",
+      "concerns": [
+        "脱走防止",
+        "室温管理",
+        "運動量監視",
+        "吠え検知"
+      ]
+    },
+    {
+      "id": "cat",
+      "label": "猫",
+      "icon": "🐈",
+      "concerns": [
+        "脱走防止",
+        "トイレ管理",
+        "体重管理",
+        "活動量監視"
+      ]
+    },
+    {
+      "id": "bird",
+      "label": "鳥",
+      "icon": "🐦",
+      "concerns": [
+        "温度・湿度管理",
+        "日照管理",
+        "騒音検知"
+      ]
+    },
+    {
+      "id": "fish",
+      "label": "魚・水槽",
+      "icon": "🐠",
+      "concerns": [
+        "水温管理",
+        "水質管理",
+        "自動給餌"
+      ]
+    },
+    {
+      "id": "rabbit",
+      "label": "うさぎ",
+      "icon": "🐇",
+      "concerns": [
+        "温度管理",
+        "ケージ内環境",
+        "活動量監視"
+      ]
+    },
+    {
+      "id": "hamster",
+      "label": "ハムスター",
+      "icon": "🐹",
+      "concerns": [
+        "温度管理",
+        "回し車の活動量",
+        "夜間監視"
+      ]
+    },
+    {
+      "id": "none",
+      "label": "ペットなし",
+      "icon": "🚫",
+      "concerns": []
+    }
+  ],
+  "temperature": [
+    {
+      "id": "too_hot",
+      "label": "夏の暑さ対策",
+      "icon": "🥵",
+      "range": "30℃以上"
+    },
+    {
+      "id": "too_cold",
+      "label": "冬の寒さ対策",
+      "icon": "🥶",
+      "range": "10℃以下"
+    },
+    {
+      "id": "comfortable",
+      "label": "快適温度の維持",
+      "icon": "😊",
+      "range": "20〜26℃"
+    },
+    {
+      "id": "sudden_change",
+      "label": "急激な温度変化の検知",
+      "icon": "📊",
+      "range": "±5℃/時"
+    },
+    {
+      "id": "floor_cold",
+      "label": "床暖房・足元の冷え",
+      "icon": "🦶",
+      "range": "床面温度"
+    },
+    {
+      "id": "outdoor_diff",
+      "label": "外気温との差の管理",
+      "icon": "🌡️",
+      "range": "室内外温度差"
+    }
+  ],
+  "wind_air": [
+    {
+      "id": "ventilation",
+      "label": "換気・空気の流れ",
+      "icon": "🌀"
+    },
+    {
+      "id": "pollen",
+      "label": "花粉・PM2.5の侵入防止",
+      "icon": "🌸"
+    },
+    {
+      "id": "odor",
+      "label": "臭い・VOC対策",
+      "icon": "👃"
+    },
+    {
+      "id": "wind_strong",
+      "label": "強風・台風の窓閉め忘れ",
+      "icon": "🌪️"
+    },
+    {
+      "id": "co2_high",
+      "label": "CO2濃度の上昇検知",
+      "icon": "🌬️"
+    },
+    {
+      "id": "humidity_mold",
+      "label": "結露・カビ対策",
+      "icon": "🍄"
+    }
+  ],
+  "actuators": [
+    {
+      "id": "relay_light",
+      "label": "照明スイッチ (リレー)",
+      "icon": "💡"
+    },
+    {
+      "id": "relay_fan",
+      "label": "換気扇・扇風機 (リレー)",
+      "icon": "🌀"
+    },
+    {
+      "id": "relay_ac",
+      "label": "エアコン (赤外線リモコン)",
+      "icon": "❄️"
+    },
+    {
+      "id": "servo_blind",
+      "label": "ブラインド・カーテン (サーボ)",
+      "icon": "🪟"
+    },
+    {
+      "id": "servo_lock",
+      "label": "スマートロック (サーボ)",
+      "icon": "🔐"
+    },
+    {
+      "id": "pump_water",
+      "label": "自動水やりポンプ",
+      "icon": "💧"
+    },
+    {
+      "id": "buzzer",
+      "label": "ブザー・アラーム",
+      "icon": "🔔"
+    },
+    {
+      "id": "led_strip",
+      "label": "LEDテープ (WLED)",
+      "icon": "🌈"
+    },
+    {
+      "id": "display_oled",
+      "label": "OLEDディスプレイ",
+      "icon": "📟"
+    },
+    {
+      "id": "speaker",
+      "label": "スピーカー (音声通知)",
+      "icon": "🔊"
+    },
+    {
+      "id": "auto_feeder",
+      "label": "自動給餌器",
+      "icon": "🍽️"
+    }
+  ],
+  "connectivity": [
+    {
+      "id": "wifi",
+      "label": "Wi-Fi",
+      "icon": "📶"
+    },
+    {
+      "id": "esp_now",
+      "label": "ESP-NOW (直接通信)",
+      "icon": "📡"
+    },
+    {
+      "id": "mqtt",
+      "label": "MQTT (ブローカー経由)",
+      "icon": "🔄"
+    },
+    {
+      "id": "bluetooth",
+      "label": "Bluetooth / BLE",
+      "icon": "🔵"
+    },
+    {
+      "id": "zigbee",
+      "label": "Zigbee",
+      "icon": "🔶"
+    }
+  ],
+  "cloud_services": [
+    {
+      "id": "home_assistant",
+      "label": "Home Assistant",
+      "icon": "🏠"
+    },
+    {
+      "id": "google_cloud",
+      "label": "Google Cloud (Pub/Sub, BigQuery)",
+      "icon": "☁️"
+    },
+    {
+      "id": "dialogflow",
+      "label": "Dialogflow CX (音声AI)",
+      "icon": "🗣️"
+    },
+    {
+      "id": "n8n",
+      "label": "n8n (自動化)",
+      "icon": "⚙️"
+    },
+    {
+      "id": "slack",
+      "label": "Slack (通知)",
+      "icon": "💬"
+    },
+    {
+      "id": "line",
+      "label": "LINE (通知)",
+      "icon": "📱"
+    },
+    {
+      "id": "google_calendar",
+      "label": "Google Calendar (スケジュール連携)",
+      "icon": "📅"
+    }
+  ],
+  "project_templates": [
+    {
+      "id": "tpl_security",
+      "title": "スマートセキュリティシステム",
+      "description": "玄関・窓の開閉センサーとカメラを組み合わせ、不審な動きを検知したらSlack/LINEに通知。スマートロックで遠隔施錠も可能。",
+      "tags": [
+        "security",
+        "forgot_lock",
+        "delivery"
+      ],
+      "required_sensors": [
+        "pir",
+        "door_window",
+        "camera"
+      ],
+      "required_actuators": [
+        "servo_lock",
+        "buzzer",
+        "speaker"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "ActorHub",
+        "VoiceUI"
+      ],
+      "difficulty": "中級",
+      "cost_estimate": "¥5,000〜¥12,000"
+    },
+    {
+      "id": "tpl_climate",
+      "title": "全館環境モニタリング & 自動空調",
+      "description": "各部屋の温湿度・CO2を計測し、Home Assistantで一元管理。閾値を超えたら自動でエアコン・換気扇を制御。",
+      "tags": [
+        "humidity",
+        "hay_fever",
+        "sleep_quality",
+        "too_hot",
+        "too_cold"
+      ],
+      "required_sensors": [
+        "temp_humidity",
+        "co2",
+        "light",
+        "air_quality"
+      ],
+      "required_actuators": [
+        "relay_ac",
+        "relay_fan",
+        "display_oled"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "SensorHub2",
+        "ActorHub"
+      ],
+      "difficulty": "初級",
+      "cost_estimate": "¥3,000〜¥8,000"
+    },
+    {
+      "id": "tpl_pet",
+      "title": "ペット見守り & 自動ケアシステム",
+      "description": "カメラとPIRセンサーでペットの活動量を監視。体重センサーで食事量を記録し、自動給餌器と連携。室温が危険域になったらアラートを送信。",
+      "tags": [
+        "dog",
+        "cat",
+        "too_hot",
+        "too_cold",
+        "remote_care"
+      ],
+      "required_sensors": [
+        "camera",
+        "pir",
+        "temp_humidity",
+        "weight"
+      ],
+      "required_actuators": [
+        "auto_feeder",
+        "relay_ac",
+        "speaker"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "ActorHub",
+        "VoiceUI"
+      ],
+      "difficulty": "中級",
+      "cost_estimate": "¥6,000〜¥15,000"
+    },
+    {
+      "id": "tpl_plant",
+      "title": "スマート植物育成システム",
+      "description": "土壌水分・照度・温湿度を監視し、乾燥したら自動で水やりポンプを起動。LEDライトで日照を補完。データをBigQueryに蓄積して生育分析。",
+      "tags": [
+        "plant_care",
+        "garden",
+        "humidity"
+      ],
+      "required_sensors": [
+        "soil_moisture",
+        "light",
+        "temp_humidity",
+        "uv"
+      ],
+      "required_actuators": [
+        "pump_water",
+        "led_strip",
+        "display_oled"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "ActorHub"
+      ],
+      "difficulty": "初級",
+      "cost_estimate": "¥3,000〜¥7,000"
+    },
+    {
+      "id": "tpl_voice_home",
+      "title": "AI音声アシスタント ハウスコントローラー",
+      "description": "ESP32にI2Sマイクを搭載し、ウェイクワードをローカル検知。Dialogflow CXで音声コマンドを解釈し、照明・エアコン・ロックを音声で操作。",
+      "tags": [
+        "energy_waste",
+        "forgot_lock",
+        "sleep_quality"
+      ],
+      "required_sensors": [
+        "sound",
+        "pir"
+      ],
+      "required_actuators": [
+        "relay_light",
+        "relay_ac",
+        "servo_lock",
+        "speaker"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "ActorHub",
+        "VoiceUI"
+      ],
+      "difficulty": "上級",
+      "cost_estimate": "¥8,000〜¥20,000"
+    },
+    {
+      "id": "tpl_safety",
+      "title": "火災・ガス漏れ・水漏れ早期警報システム",
+      "description": "煙・ガス・水漏れセンサーを各所に配置。異常検知時はブザーを鳴らすと同時に、n8n経由でSlack・LINEに緊急通知。外出中でも即時対応可能。",
+      "tags": [
+        "fire_gas",
+        "flood",
+        "security"
+      ],
+      "required_sensors": [
+        "smoke",
+        "water_leak",
+        "temp_humidity"
+      ],
+      "required_actuators": [
+        "buzzer",
+        "relay_fan",
+        "speaker"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "ActorHub"
+      ],
+      "difficulty": "初級",
+      "cost_estimate": "¥3,000〜¥6,000"
+    },
+    {
+      "id": "tpl_sleep",
+      "title": "睡眠最適化システム",
+      "description": "就寝時間になると照明を自動で暗くし、温湿度・CO2を最適値に自動調整。睡眠中の環境データをBigQueryに記録し、翌朝レポートをSlackに送信。",
+      "tags": [
+        "sleep_quality",
+        "humidity",
+        "co2_high",
+        "too_hot",
+        "too_cold"
+      ],
+      "required_sensors": [
+        "temp_humidity",
+        "co2",
+        "light",
+        "sound"
+      ],
+      "required_actuators": [
+        "relay_light",
+        "relay_ac",
+        "relay_fan",
+        "led_strip"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "ActorHub"
+      ],
+      "difficulty": "中級",
+      "cost_estimate": "¥4,000〜¥10,000"
+    },
+    {
+      "id": "tpl_elderly",
+      "title": "高齢者・子供の見守りシステム",
+      "description": "PIRセンサーで生活リズムを監視。一定時間動きがない場合は家族にLINE通知。転倒検知（加速度センサー）や緊急ボタンとも連携。",
+      "tags": [
+        "remote_care",
+        "security",
+        "noise"
+      ],
+      "required_sensors": [
+        "pir",
+        "sound",
+        "door_window"
+      ],
+      "required_actuators": [
+        "buzzer",
+        "speaker",
+        "display_oled"
+      ],
+      "esp32_roles": [
+        "Gateway",
+        "SensorHub",
+        "SensorHub2",
+        "VoiceUI"
+      ],
+      "difficulty": "中級",
+      "cost_estimate": "¥5,000〜¥12,000"
+    }
+  ]
+};
+
+// ===== STATE =====
+const selected = {
+  rooms: new Set(),
+  problems: new Set(),
+  sensors: new Set(),
+  pets: new Set(),
+  temperature: new Set(),
+  wind: new Set(),
+  actuators: new Set(),
+  cloud: new Set()
+};
+
+// ===== COLOR CLASSES =====
+const colorMap = {
+  rooms: '',
+  problems: 'red',
+  sensors: '',
+  pets: 'green',
+  temperature: 'amber',
+  wind: '',
+  actuators: 'green',
+  cloud: 'purple'
+};
+
+// ===== INIT CHIPS =====
+function initChips() {
+  renderChips('chips-rooms', DATA.rooms, 'rooms');
+  renderChips('chips-problems', DATA.problems, 'problems');
+  renderChips('chips-sensors', DATA.sensors, 'sensors');
+  renderChips('chips-pets', DATA.pets, 'pets');
+  renderChips('chips-temperature', DATA.temperature, 'temperature');
+  renderChips('chips-wind', DATA.wind_air, 'wind');
+  renderChips('chips-actuators', DATA.actuators, 'actuators');
+  renderChips('chips-cloud', DATA.cloud_services, 'cloud');
+}
+
+function renderChips(containerId, items, group) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  items.forEach(item => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.dataset.id = item.id;
+    chip.dataset.group = group;
+    chip.innerHTML = `${item.icon || ''} ${item.label}`;
+    chip.onclick = () => toggleChip(chip, group, item.id);
+    container.appendChild(chip);
+  });
+}
+
+function toggleChip(chip, group, id) {
+  if (selected[group].has(id)) {
+    selected[group].delete(id);
+    chip.className = 'chip';
+  } else {
+    selected[group].add(id);
+    const color = colorMap[group];
+    chip.className = 'chip selected' + (color ? ' ' + color : '');
+  }
+  updateCounter();
+}
+
+function updateCounter() {
+  let total = 0;
+  Object.values(selected).forEach(s => total += s.size);
+  document.getElementById('total-count').textContent = total;
+}
+
+function clearAll() {
+  Object.keys(selected).forEach(k => selected[k].clear());
+  document.querySelectorAll('.chip').forEach(c => c.className = 'chip');
+  updateCounter();
+  document.getElementById('results-panel').innerHTML = `
+    <div class="empty-state" id="empty-state">
+      <div class="big-icon">🔮</div>
+      <h2>条件を選んで企画案を生成しよう</h2>
+      <p>左のパネルから部屋・困りごと・センサー・ペットなどを選択し、「企画案を生成する」ボタンを押してください。ESP32 × 4枚を活用した最適なスマートハウス企画案が自動生成されます。</p>
+    </div>`;
+}
+
+// ===== SCORE CALCULATION =====
+function scoreTemplate(tpl) {
+  let score = 0;
+  let maxScore = 0;
+
+  // 困りごとマッチ (weight: 3)
+  tpl.tags.forEach(tag => {
+    maxScore += 3;
+    if (selected.problems.has(tag) || selected.pets.has(tag) ||
+        selected.temperature.has(tag) || selected.wind.has(tag) ||
+        selected.rooms.has(tag)) {
+      score += 3;
+    }
+  });
+
+  // センサーマッチ (weight: 2)
+  tpl.required_sensors.forEach(s => {
+    maxScore += 2;
+    if (selected.sensors.has(s)) score += 2;
+  });
+
+  // アクチュエーターマッチ (weight: 2)
+  tpl.required_actuators.forEach(a => {
+    maxScore += 2;
+    if (selected.actuators.has(a)) score += 2;
+  });
+
+  // ペット特別マッチ
+  if (selected.pets.size > 0 && tpl.tags.some(t => ['dog','cat','bird','fish','rabbit','hamster'].includes(t))) {
+    score += 2;
+    maxScore += 2;
+  }
+
+  // 温度・風マッチ
+  selected.temperature.forEach(t => {
+    if (tpl.tags.includes(t)) { score += 2; }
+  });
+  selected.wind.forEach(w => {
+    if (tpl.tags.includes(w)) { score += 2; }
+  });
+
+  if (maxScore === 0) return 0;
+  return Math.round((score / maxScore) * 100);
+}
+
+// ===== GENERATE CUSTOM IDEA =====
+function generateCustomIdea() {
+  const allSelected = {
+    rooms: [...selected.rooms].map(id => DATA.rooms.find(r => r.id === id)),
+    problems: [...selected.problems].map(id => DATA.problems.find(p => p.id === id)),
+    sensors: [...selected.sensors].map(id => DATA.sensors.find(s => s.id === id)),
+    pets: [...selected.pets].map(id => DATA.pets.find(p => p.id === id)),
+    temperature: [...selected.temperature].map(id => DATA.temperature.find(t => t.id === id)),
+    wind: [...selected.wind].map(id => DATA.wind_air.find(w => w.id === id)),
+    actuators: [...selected.actuators].map(id => DATA.actuators.find(a => a.id === id)),
+    cloud: [...selected.cloud].map(id => DATA.cloud_services.find(c => c.id === id))
+  };
+
+  const roomLabels = allSelected.rooms.filter(Boolean).map(r => r.label).join('・');
+  const problemLabels = allSelected.problems.filter(Boolean).map(p => p.label).join('、');
+  const sensorLabels = allSelected.sensors.filter(Boolean).map(s => s.label).join('、');
+  const petLabels = allSelected.pets.filter(Boolean).filter(p => p.id !== 'none').map(p => p.label).join('・');
+  const tempLabels = allSelected.temperature.filter(Boolean).map(t => t.label).join('、');
+  const windLabels = allSelected.wind.filter(Boolean).map(w => w.label).join('、');
+  const actuatorLabels = allSelected.actuators.filter(Boolean).map(a => a.label).join('、');
+  const cloudLabels = allSelected.cloud.filter(Boolean).map(c => c.label).join('、');
+
+  let title = '';
+  let desc = '';
+  let esp32Roles = [];
+
+  // タイトル生成ロジック
+  if (petLabels && problemLabels) {
+    title = `${petLabels}と${roomLabels || '自宅'}の見守り＆環境管理システム`;
+  } else if (problemLabels) {
+    title = `${roomLabels || '自宅'}の「${problemLabels.split('、')[0]}」解決 スマートシステム`;
+  } else if (sensorLabels) {
+    title = `${sensorLabels.split('、')[0]}活用 スマートホーム自動化`;
+  } else {
+    title = 'カスタム ESP32 スマートホームシステム';
+  }
+
+  // 説明文生成
+  const parts = [];
+  if (roomLabels) parts.push(`**対象エリア**: ${roomLabels}`);
+  if (problemLabels) parts.push(`**解決する課題**: ${problemLabels}`);
+  if (sensorLabels) parts.push(`**使用センサー**: ${sensorLabels}`);
+  if (petLabels) parts.push(`**ペット対応**: ${petLabels}の安全・健康管理`);
+  if (tempLabels) parts.push(`**温度管理**: ${tempLabels}`);
+  if (windLabels) parts.push(`**空気・換気**: ${windLabels}`);
+  if (actuatorLabels) parts.push(`**制御デバイス**: ${actuatorLabels}`);
+  if (cloudLabels) parts.push(`**クラウド連携**: ${cloudLabels}`);
+
+  desc = parts.join(' ／ ');
+
+  // ESP32役割割り当て
+  const hasVoice = allSelected.sensors.some(s => s && s.id === 'sound');
+  const hasCamera = allSelected.sensors.some(s => s && s.id === 'camera');
+  esp32Roles = ['Gateway (通信中継・MQTT)'];
+  if (sensorLabels) esp32Roles.push('SensorHub (環境データ収集)');
+  if (actuatorLabels) esp32Roles.push('ActorHub (デバイス制御)');
+  if (hasVoice || allSelected.cloud.some(c => c && c.id === 'dialogflow')) {
+    esp32Roles.push('VoiceUI (音声インターフェース)');
+  } else if (esp32Roles.length < 4) {
+    esp32Roles.push('DisplayHub (状態表示・通知)');
+  }
+
+  return { title, desc, esp32Roles, allSelected };
+}
+
+// ===== GENERATE FUNCTION =====
+function generate() {
+  const panel = document.getElementById('results-panel');
+
+  // Show loading
+  panel.innerHTML = `
+    <div class="loading-card"><div class="loading-line short"></div><div class="loading-line medium"></div><div class="loading-line"></div></div>
+    <div class="loading-card"><div class="loading-line short"></div><div class="loading-line medium"></div><div class="loading-line"></div></div>
+  `;
+
+  setTimeout(() => {
+    // Score all templates
+    const scored = DATA.project_templates.map(tpl => ({
+      ...tpl,
+      score: scoreTemplate(tpl)
+    })).sort((a, b) => b.score - a.score);
+
+    // Filter: show all if nothing selected, else show top matches
+    const totalSelected = Object.values(selected).reduce((s, v) => s + v.size, 0);
+    const toShow = totalSelected === 0 ? scored : scored.filter(t => t.score > 0).slice(0, 6);
+    const showAll = totalSelected === 0 ? scored : toShow;
+
+    // Build JSON of current selection
+    const selectionJson = {
+      selected_rooms: [...selected.rooms],
+      selected_problems: [...selected.problems],
+      selected_sensors: [...selected.sensors],
+      selected_pets: [...selected.pets],
+      selected_temperature: [...selected.temperature],
+      selected_wind: [...selected.wind],
+      selected_actuators: [...selected.actuators],
+      selected_cloud: [...selected.cloud],
+      generated_at: new Date().toISOString()
+    };
+
+    // Custom idea
+    const customIdea = generateCustomIdea();
+
+    // Stats
+    const statsHtml = `
+      <div class="stats-bar">
+        <div class="stat-item"><div class="stat-num">${showAll.length}</div><div class="stat-label">マッチした企画案</div></div>
+        <div class="stat-item"><div class="stat-num">${totalSelected}</div><div class="stat-label">選択中の条件</div></div>
+        <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">ESP32 ボード数</div></div>
+        <div class="stat-item"><div class="stat-num">${showAll[0]?.score ?? 0}%</div><div class="stat-label">最高マッチ率</div></div>
+      </div>`;
+
+    // Render cards
+    let cardsHtml = '';
+    showAll.forEach((tpl, idx) => {
+      const sensors = tpl.required_sensors.map(id => {
+        const s = DATA.sensors.find(x => x.id === id);
+        return s ? `<span class="tag-chip sensor">${s.icon} ${s.label}</span>` : '';
+      }).join('');
+      const actuators = tpl.required_actuators.map(id => {
+        const a = DATA.actuators.find(x => x.id === id);
+        return a ? `<span class="tag-chip actuator">${a.icon} ${a.label}</span>` : '';
+      }).join('');
+      const espRoles = tpl.esp32_roles.map(r => {
+        const dotClass = r.includes('Gateway') ? 'dot-gw' : r.includes('Sensor') ? 'dot-sensor' : r.includes('Actor') ? 'dot-actor' : 'dot-voice';
+        return `<div class="esp-role-badge"><span class="dot ${dotClass}"></span>ESP32-${r}</div>`;
+      }).join('');
+
+      const diffClass = tpl.difficulty === '初級' ? 'difficulty-easy' : tpl.difficulty === '中級' ? 'difficulty-mid' : 'difficulty-hard';
+      const scoreWidth = tpl.score;
+
+      cardsHtml += `
+        <div class="project-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="rank">#${idx + 1}</span>
+              ${tpl.title}
+            </div>
+            <div class="match-score">
+              <div class="score-label">マッチ率</div>
+              <div class="score-bar-wrap"><div class="score-bar" style="width:${scoreWidth}%"></div></div>
+              <div class="score-pct">${scoreWidth}%</div>
+            </div>
+          </div>
+          <p class="card-desc">${tpl.description}</p>
+          <div class="card-meta">
+            <div class="meta-block">
+              <div class="meta-block-label">難易度</div>
+              <div class="meta-block-value ${diffClass}">${tpl.difficulty}</div>
+            </div>
+            <div class="meta-block">
+              <div class="meta-block-label">概算コスト</div>
+              <div class="meta-block-value cost">${tpl.cost_estimate}</div>
+            </div>
+          </div>
+          <div class="card-chips">${sensors}${actuators}</div>
+          <div class="esp-roles">${espRoles}</div>
+          <button class="json-toggle" onclick="toggleJson(this)">▶ JSON データを表示</button>
+          <pre class="json-box">${JSON.stringify(tpl, null, 2)}</pre>
+        </div>`;
+    });
+
+    // Custom card
+    const customEspRoles = customIdea.esp32Roles.map(r => {
+      const dotClass = r.includes('Gateway') ? 'dot-gw' : r.includes('Sensor') ? 'dot-sensor' : r.includes('Actor') ? 'dot-actor' : 'dot-voice';
+      return `<div class="esp-role-badge"><span class="dot ${dotClass}"></span>${r}</div>`;
+    }).join('');
+
+    const customCardHtml = totalSelected > 0 ? `
+      <div class="custom-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="rank" style="background:linear-gradient(135deg,#7c3aed,#f59e0b)">✨ AI</span>
+            ${customIdea.title}
+          </div>
+        </div>
+        <p class="card-desc" style="color:var(--text)">${customIdea.desc || '選択した条件を組み合わせたカスタム企画案です。'}</p>
+        <div class="esp-roles" style="margin-top:12px">${customEspRoles}</div>
+        <button class="json-toggle" onclick="toggleJson(this)">▶ 選択条件 JSON を表示</button>
+        <pre class="json-box">${JSON.stringify(selectionJson, null, 2)}</pre>
+      </div>` : '';
+
+    panel.innerHTML = statsHtml + cardsHtml + customCardHtml;
+
+  }, 600);
+}
+
+function toggleJson(btn) {
+  const box = btn.nextElementSibling;
+  box.classList.toggle('visible');
+  btn.textContent = box.classList.contains('visible') ? '▼ JSON データを隠す' : '▶ JSON データを表示';
+}
+
+// ===== INIT =====
+initChips();
+</script>
+</body>
+</html>

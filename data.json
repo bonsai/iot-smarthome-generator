@@ -1,0 +1,186 @@
+{
+  "rooms": [
+    { "id": "living", "label": "リビング", "icon": "🛋️" },
+    { "id": "bedroom", "label": "寝室", "icon": "🛏️" },
+    { "id": "kitchen", "label": "キッチン", "icon": "🍳" },
+    { "id": "bathroom", "label": "浴室・トイレ", "icon": "🚿" },
+    { "id": "entrance", "label": "玄関", "icon": "🚪" },
+    { "id": "garden", "label": "庭・ベランダ", "icon": "🌿" },
+    { "id": "garage", "label": "ガレージ", "icon": "🚗" },
+    { "id": "study", "label": "書斎・ワークスペース", "icon": "💻" }
+  ],
+  "problems": [
+    { "id": "forgot_lock", "label": "鍵の閉め忘れ", "icon": "🔑" },
+    { "id": "energy_waste", "label": "電気・ガスの無駄遣い", "icon": "💡" },
+    { "id": "security", "label": "防犯・不審者対策", "icon": "🔒" },
+    { "id": "fire_gas", "label": "火事・ガス漏れが心配", "icon": "🔥" },
+    { "id": "flood", "label": "水漏れ・浸水", "icon": "💧" },
+    { "id": "sleep_quality", "label": "睡眠の質が悪い", "icon": "😴" },
+    { "id": "hay_fever", "label": "花粉・アレルギー対策", "icon": "🌸" },
+    { "id": "humidity", "label": "湿度管理が面倒", "icon": "💦" },
+    { "id": "noise", "label": "騒音・振動が気になる", "icon": "🔊" },
+    { "id": "remote_care", "label": "高齢者・子供の見守り", "icon": "👴" },
+    { "id": "plant_care", "label": "植物の水やり忘れ", "icon": "🪴" },
+    { "id": "delivery", "label": "宅配便の受け取り", "icon": "📦" }
+  ],
+  "sensors": [
+    { "id": "temp_humidity", "label": "温湿度センサー", "icon": "🌡️", "protocol": "I2C (DHT22 / SHT31)" },
+    { "id": "co2", "label": "CO2センサー", "icon": "🌬️", "protocol": "I2C (SCD4x)" },
+    { "id": "pir", "label": "人感センサー (PIR)", "icon": "🚶", "protocol": "GPIO" },
+    { "id": "door_window", "label": "ドア・窓開閉センサー", "icon": "🚪", "protocol": "GPIO (Reed Switch)" },
+    { "id": "light", "label": "照度センサー", "icon": "☀️", "protocol": "I2C (BH1750)" },
+    { "id": "smoke", "label": "煙・ガスセンサー", "icon": "💨", "protocol": "ADC (MQ-2 / MQ-135)" },
+    { "id": "water_leak", "label": "水漏れセンサー", "icon": "💧", "protocol": "GPIO" },
+    { "id": "soil_moisture", "label": "土壌水分センサー", "icon": "🌱", "protocol": "ADC" },
+    { "id": "sound", "label": "音・振動センサー", "icon": "🎙️", "protocol": "ADC / I2S" },
+    { "id": "camera", "label": "カメラ (ESP32-CAM)", "icon": "📷", "protocol": "UART / SPI" },
+    { "id": "weight", "label": "重量センサー", "icon": "⚖️", "protocol": "GPIO (HX711)" },
+    { "id": "rain", "label": "雨滴センサー", "icon": "🌧️", "protocol": "ADC" },
+    { "id": "uv", "label": "UVセンサー", "icon": "🌞", "protocol": "I2C (VEML6070)" },
+    { "id": "air_quality", "label": "空気質センサー (PM2.5)", "icon": "🫁", "protocol": "UART (PMS5003)" }
+  ],
+  "pets": [
+    { "id": "dog", "label": "犬", "icon": "🐕", "concerns": ["脱走防止", "室温管理", "運動量監視", "吠え検知"] },
+    { "id": "cat", "label": "猫", "icon": "🐈", "concerns": ["脱走防止", "トイレ管理", "体重管理", "活動量監視"] },
+    { "id": "bird", "label": "鳥", "icon": "🐦", "concerns": ["温度・湿度管理", "日照管理", "騒音検知"] },
+    { "id": "fish", "label": "魚・水槽", "icon": "🐠", "concerns": ["水温管理", "水質管理", "自動給餌"] },
+    { "id": "rabbit", "label": "うさぎ", "icon": "🐇", "concerns": ["温度管理", "ケージ内環境", "活動量監視"] },
+    { "id": "hamster", "label": "ハムスター", "icon": "🐹", "concerns": ["温度管理", "回し車の活動量", "夜間監視"] },
+    { "id": "none", "label": "ペットなし", "icon": "🚫", "concerns": [] }
+  ],
+  "temperature": [
+    { "id": "too_hot", "label": "夏の暑さ対策", "icon": "🥵", "range": "30℃以上" },
+    { "id": "too_cold", "label": "冬の寒さ対策", "icon": "🥶", "range": "10℃以下" },
+    { "id": "comfortable", "label": "快適温度の維持", "icon": "😊", "range": "20〜26℃" },
+    { "id": "sudden_change", "label": "急激な温度変化の検知", "icon": "📊", "range": "±5℃/時" },
+    { "id": "floor_cold", "label": "床暖房・足元の冷え", "icon": "🦶", "range": "床面温度" },
+    { "id": "outdoor_diff", "label": "外気温との差の管理", "icon": "🌡️", "range": "室内外温度差" }
+  ],
+  "wind_air": [
+    { "id": "ventilation", "label": "換気・空気の流れ", "icon": "🌀" },
+    { "id": "pollen", "label": "花粉・PM2.5の侵入防止", "icon": "🌸" },
+    { "id": "odor", "label": "臭い・VOC対策", "icon": "👃" },
+    { "id": "wind_strong", "label": "強風・台風の窓閉め忘れ", "icon": "🌪️" },
+    { "id": "co2_high", "label": "CO2濃度の上昇検知", "icon": "🌬️" },
+    { "id": "humidity_mold", "label": "結露・カビ対策", "icon": "🍄" }
+  ],
+  "actuators": [
+    { "id": "relay_light", "label": "照明スイッチ (リレー)", "icon": "💡" },
+    { "id": "relay_fan", "label": "換気扇・扇風機 (リレー)", "icon": "🌀" },
+    { "id": "relay_ac", "label": "エアコン (赤外線リモコン)", "icon": "❄️" },
+    { "id": "servo_blind", "label": "ブラインド・カーテン (サーボ)", "icon": "🪟" },
+    { "id": "servo_lock", "label": "スマートロック (サーボ)", "icon": "🔐" },
+    { "id": "pump_water", "label": "自動水やりポンプ", "icon": "💧" },
+    { "id": "buzzer", "label": "ブザー・アラーム", "icon": "🔔" },
+    { "id": "led_strip", "label": "LEDテープ (WLED)", "icon": "🌈" },
+    { "id": "display_oled", "label": "OLEDディスプレイ", "icon": "📟" },
+    { "id": "speaker", "label": "スピーカー (音声通知)", "icon": "🔊" },
+    { "id": "auto_feeder", "label": "自動給餌器", "icon": "🍽️" }
+  ],
+  "connectivity": [
+    { "id": "wifi", "label": "Wi-Fi", "icon": "📶" },
+    { "id": "esp_now", "label": "ESP-NOW (直接通信)", "icon": "📡" },
+    { "id": "mqtt", "label": "MQTT (ブローカー経由)", "icon": "🔄" },
+    { "id": "bluetooth", "label": "Bluetooth / BLE", "icon": "🔵" },
+    { "id": "zigbee", "label": "Zigbee", "icon": "🔶" }
+  ],
+  "cloud_services": [
+    { "id": "home_assistant", "label": "Home Assistant", "icon": "🏠" },
+    { "id": "google_cloud", "label": "Google Cloud (Pub/Sub, BigQuery)", "icon": "☁️" },
+    { "id": "dialogflow", "label": "Dialogflow CX (音声AI)", "icon": "🗣️" },
+    { "id": "n8n", "label": "n8n (自動化)", "icon": "⚙️" },
+    { "id": "slack", "label": "Slack (通知)", "icon": "💬" },
+    { "id": "line", "label": "LINE (通知)", "icon": "📱" },
+    { "id": "google_calendar", "label": "Google Calendar (スケジュール連携)", "icon": "📅" }
+  ],
+  "project_templates": [
+    {
+      "id": "tpl_security",
+      "title": "スマートセキュリティシステム",
+      "description": "玄関・窓の開閉センサーとカメラを組み合わせ、不審な動きを検知したらSlack/LINEに通知。スマートロックで遠隔施錠も可能。",
+      "tags": ["security", "forgot_lock", "delivery"],
+      "required_sensors": ["pir", "door_window", "camera"],
+      "required_actuators": ["servo_lock", "buzzer", "speaker"],
+      "esp32_roles": ["Gateway", "SensorHub", "ActorHub", "VoiceUI"],
+      "difficulty": "中級",
+      "cost_estimate": "¥5,000〜¥12,000"
+    },
+    {
+      "id": "tpl_climate",
+      "title": "全館環境モニタリング & 自動空調",
+      "description": "各部屋の温湿度・CO2を計測し、Home Assistantで一元管理。閾値を超えたら自動でエアコン・換気扇を制御。",
+      "tags": ["humidity", "hay_fever", "sleep_quality", "too_hot", "too_cold"],
+      "required_sensors": ["temp_humidity", "co2", "light", "air_quality"],
+      "required_actuators": ["relay_ac", "relay_fan", "display_oled"],
+      "esp32_roles": ["Gateway", "SensorHub", "SensorHub2", "ActorHub"],
+      "difficulty": "初級",
+      "cost_estimate": "¥3,000〜¥8,000"
+    },
+    {
+      "id": "tpl_pet",
+      "title": "ペット見守り & 自動ケアシステム",
+      "description": "カメラとPIRセンサーでペットの活動量を監視。体重センサーで食事量を記録し、自動給餌器と連携。室温が危険域になったらアラートを送信。",
+      "tags": ["dog", "cat", "too_hot", "too_cold", "remote_care"],
+      "required_sensors": ["camera", "pir", "temp_humidity", "weight"],
+      "required_actuators": ["auto_feeder", "relay_ac", "speaker"],
+      "esp32_roles": ["Gateway", "SensorHub", "ActorHub", "VoiceUI"],
+      "difficulty": "中級",
+      "cost_estimate": "¥6,000〜¥15,000"
+    },
+    {
+      "id": "tpl_plant",
+      "title": "スマート植物育成システム",
+      "description": "土壌水分・照度・温湿度を監視し、乾燥したら自動で水やりポンプを起動。LEDライトで日照を補完。データをBigQueryに蓄積して生育分析。",
+      "tags": ["plant_care", "garden", "humidity"],
+      "required_sensors": ["soil_moisture", "light", "temp_humidity", "uv"],
+      "required_actuators": ["pump_water", "led_strip", "display_oled"],
+      "esp32_roles": ["Gateway", "SensorHub", "ActorHub"],
+      "difficulty": "初級",
+      "cost_estimate": "¥3,000〜¥7,000"
+    },
+    {
+      "id": "tpl_voice_home",
+      "title": "AI音声アシスタント ハウスコントローラー",
+      "description": "ESP32にI2Sマイクを搭載し、ウェイクワードをローカル検知。Dialogflow CXで音声コマンドを解釈し、照明・エアコン・ロックを音声で操作。",
+      "tags": ["energy_waste", "forgot_lock", "sleep_quality"],
+      "required_sensors": ["sound", "pir"],
+      "required_actuators": ["relay_light", "relay_ac", "servo_lock", "speaker"],
+      "esp32_roles": ["Gateway", "SensorHub", "ActorHub", "VoiceUI"],
+      "difficulty": "上級",
+      "cost_estimate": "¥8,000〜¥20,000"
+    },
+    {
+      "id": "tpl_safety",
+      "title": "火災・ガス漏れ・水漏れ早期警報システム",
+      "description": "煙・ガス・水漏れセンサーを各所に配置。異常検知時はブザーを鳴らすと同時に、n8n経由でSlack・LINEに緊急通知。外出中でも即時対応可能。",
+      "tags": ["fire_gas", "flood", "security"],
+      "required_sensors": ["smoke", "water_leak", "temp_humidity"],
+      "required_actuators": ["buzzer", "relay_fan", "speaker"],
+      "esp32_roles": ["Gateway", "SensorHub", "ActorHub"],
+      "difficulty": "初級",
+      "cost_estimate": "¥3,000〜¥6,000"
+    },
+    {
+      "id": "tpl_sleep",
+      "title": "睡眠最適化システム",
+      "description": "就寝時間になると照明を自動で暗くし、温湿度・CO2を最適値に自動調整。睡眠中の環境データをBigQueryに記録し、翌朝レポートをSlackに送信。",
+      "tags": ["sleep_quality", "humidity", "co2_high", "too_hot", "too_cold"],
+      "required_sensors": ["temp_humidity", "co2", "light", "sound"],
+      "required_actuators": ["relay_light", "relay_ac", "relay_fan", "led_strip"],
+      "esp32_roles": ["Gateway", "SensorHub", "ActorHub"],
+      "difficulty": "中級",
+      "cost_estimate": "¥4,000〜¥10,000"
+    },
+    {
+      "id": "tpl_elderly",
+      "title": "高齢者・子供の見守りシステム",
+      "description": "PIRセンサーで生活リズムを監視。一定時間動きがない場合は家族にLINE通知。転倒検知（加速度センサー）や緊急ボタンとも連携。",
+      "tags": ["remote_care", "security", "noise"],
+      "required_sensors": ["pir", "sound", "door_window"],
+      "required_actuators": ["buzzer", "speaker", "display_oled"],
+      "esp32_roles": ["Gateway", "SensorHub", "SensorHub2", "VoiceUI"],
+      "difficulty": "中級",
+      "cost_estimate": "¥5,000〜¥12,000"
+    }
+  ]
+}
